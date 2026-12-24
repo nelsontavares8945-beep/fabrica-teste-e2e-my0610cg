@@ -22,7 +22,7 @@ function processarPedido0001(itens, cupom) {
     total += item.preco * item.quantidade;
   }
   if (cupom === 'FRETE0001') {
-    total = total * 0.90;
+    total = total * 0.85;
   }
   return Math.round(total * 100) / 100;
 }
