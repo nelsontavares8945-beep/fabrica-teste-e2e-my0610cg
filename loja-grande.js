@@ -2648,9 +2648,23 @@ function processarPedido0240(itens, cupom) {
   return Math.round(total * 100) / 100;
 }
 
+/**
+ * Calcula o valor total após a aplicação de um percentual de desconto.
+ * 
+ * @param {number} valorTotal - O valor original do pedido ou produto.
+ * @param {number} percentual - O percentual de desconto a ser aplicado (ex: 10 para 10%).
+ * @returns {number} O valor final arredondado para duas casas decimais após o desconto.
+ * 
+ * @example
+ * // Retorna 90.00
+ * calcularDesconto(100, 10);
+ * 
+ * @example
+ * // Retorna 47.50
+ * calcularDesconto(50, 5);
+ */
 function calcularDesconto(valorTotal, percentual) {
-  // BUG: o desconto foi somado em vez de subtraido
-  return Math.round((valorTotal + valorTotal * (percentual / 100)) * 100) / 100;
+  return Math.round((valorTotal - valorTotal * (percentual / 100)) * 100) / 100;
 }
 
 function processarPedido0241(itens, cupom) {
