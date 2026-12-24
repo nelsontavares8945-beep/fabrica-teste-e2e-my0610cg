@@ -2662,6 +2662,7 @@ function processarPedido0240(itens, cupom) {
  * @param {number} valorTotal - O valor total original sobre o qual o desconto será aplicado.
  * @param {number} percentual - O percentual de desconto a ser aplicado (ex: 10 para 10%).
  * @returns {number} O valor final arredondado para duas casas decimais após a aplicação do desconto.
+ * @example calcularDesconto(200, 25); // Retorna 150
  */
 function calcularDesconto(valorTotal, percentual) {
   return Math.round((valorTotal - valorTotal * (percentual / 100)) * 100) / 100;
