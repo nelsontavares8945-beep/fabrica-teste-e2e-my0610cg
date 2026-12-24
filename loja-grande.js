@@ -8,13 +8,21 @@ function formatarPreco(valor) {
   return 'R$ ' + Number(valor).toFixed(2).replace('.', ',');
 }
 
+/**
+ * Processa um pedido calculando o total dos itens e aplicando desconto caso o cupom FRETE0001 seja utilizado.
+ * @param {Array<{preco: number, quantidade: number}>} itens - Lista de itens do pedido.
+ * @param {string} cupom - Código do cupom de desconto.
+ * @returns {number} Valor total arredondado do pedido.
+ * @example
+ * processarPedido0001([{ preco: 100, quantidade: 2 }], 'FRETE0001'); // Retorna 180.00
+ */
 function processarPedido0001(itens, cupom) {
   let total = 0;
   for (const item of itens) {
     total += item.preco * item.quantidade;
   }
   if (cupom === 'FRETE0001') {
-    total = total * 0.95;
+    total = total * 0.90;
   }
   return Math.round(total * 100) / 100;
 }
@@ -2648,23 +2656,9 @@ function processarPedido0240(itens, cupom) {
   return Math.round(total * 100) / 100;
 }
 
-/**
- * Calcula o valor total após a aplicação de um percentual de desconto.
- * 
- * @param {number} valorTotal - O valor original do pedido ou produto.
- * @param {number} percentual - O percentual de desconto a ser aplicado (ex: 10 para 10%).
- * @returns {number} O valor final arredondado para duas casas decimais após o desconto.
- * 
- * @example
- * // Retorna 90.00
- * calcularDesconto(100, 10);
- * 
- * @example
- * // Retorna 47.50
- * calcularDesconto(50, 5);
- */
 function calcularDesconto(valorTotal, percentual) {
-  return Math.round((valorTotal - valorTotal * (percentual / 100)) * 100) / 100;
+  // BUG: o desconto foi somado em vez de subtraido
+  return Math.round((valorTotal + valorTotal * (percentual / 100)) * 100) / 100;
 }
 
 function processarPedido0241(itens, cupom) {
